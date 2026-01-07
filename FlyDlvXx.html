@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Fly Toggle HUD</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* HUD */
+#hud {
+  position: absolute;
+  left: 50px;
+  top: 50px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.box {
+  padding: 20px;
+  text-align: center;
+  width: 180px;
+}
+
+.box h3 {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* ===== SWITCH (SMALLER) ===== */
+.switch {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  margin: auto;
+  cursor: pointer;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  background: purple;
+  border-radius: 20px;
+  transition: background 0.25s;
+}
+
+.knob {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  top: 4px;
+  left: 4px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.switch.on .track {
+  background: #2d4cff;
+}
+
+.switch.on .knob {
+  transform: translateX(30px);
+}
+
+/* RESET */
+.reset {
+  margin-top: 8px;
+  padding: 5px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #555;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* MESSAGE */
+#msg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: none;
+  padding: 0;
+  color: #1e40ff;
+  text-align: center;
+  font-size: 16px;
+  display: none;
+  z-index: 9999;
+}
+
+#msg span {
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #4f6bff;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hud">
+  <div class="box">
+    <h3>Fly Ultra</h3>
+
+    <div class="switch" id="flySwitch">
+      <div class="track"></div>
+      <div class="knob"></div>
+    </div>
+
+    <button class="reset no-drag" onclick="resetFly()">reset</button>
+  </div>
+</div>
+
+<div id="msg">
+  REST FLY Done ✅
+  <span>DlvXxZOLDIK</span>
+</div>
+
+<script>
+/* ========= Fly Toggle ========= */
+let flyAltEnabled = false;
+const flySwitch = document.getElementById("flySwitch");
+
+flySwitch.addEventListener("click", () => {
+  setFly(!flyAltEnabled);
+});
+
+function setFly(state) {
+  flyAltEnabled = state;
+  flySwitch.classList.toggle("on", state);
+
+  if (typeof h5gg !== 'undefined') {
+    h5gg.clearResults();
+    if (state) {
+      h5gg.searchNumber('4510805389526423306','I64','0x100000000','0x200000000');
+      h5gg.editAll('4510805389574405144','I64');
+    } else {
+      h5gg.searchNumber('4510805389574405144','I64','0x100000000','0x200000000');
+      h5gg.editAll('4510805389526423306','I64');
+    }
+    h5gg.clearResults();
+  }
+}
+
+/* ========= Reset ========= */
+function resetFly() {
+  setFly(false);
+  showMsg();
+}
+
+function showMsg() {
+  const msg = document.getElementById("msg");
+  msg.style.display = "block";
+  setTimeout(() => {
+    msg.style.display = "none";
+  }, 2500);
+}
+
+/* ========= DRAG HUD ========= */
+const hud = document.getElementById("hud");
+let drag = false, ox = 0, oy = 0;
+
+/* Mouse */
+hud.addEventListener("mousedown", e => {
+  if (e.target.closest(".no-drag")) return;
+  drag = true;
+  hud.style.cursor = "grabbing";
+  ox = e.clientX - hud.offsetLeft;
+  oy = e.clientY - hud.offsetTop;
+});
+
+document.addEventListener("mousemove", e => {
+  if (!drag) return;
+  hud.style.left = (e.clientX - ox) + "px";
+  hud.style.top  = (e.clientY - oy) + "px";
+});
+
+document.addEventListener("mouseup", () => {
+  drag = false;
+  hud.style.cursor = "grab";
+});
+
+/* Touch */
+hud.addEventListener("touchstart", e => {
+  if (e.target.closest(".no-drag")) return;
+  drag = true;
+  const t = e.touches[0];
+  ox = t.clientX - hud.offsetLeft;
+  oy = t.clientY - hud.offsetTop;
+});
+
+document.addEventListener("touchmove", e => {
+  if (!drag) return;
+  const t = e.touches[0];
+  hud.style.left = (t.clientX - ox) + "px";
+  hud.style.top  = (t.clientY - oy) + "px";
+});
+
+document.addEventListener("touchend", () => {
+  drag = false;
+  hud.style.cursor = "grab";
+});
+</script>
+
+</body>
+</html>
